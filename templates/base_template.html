@@ -9,29 +9,31 @@
 {% endblock %}
 
 {% block navbar %}
-<div class="navbar navbar-inverse" role="navigation">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="/">Flasky</a>
-        </div>
-        <div class="navbar-collapse collapse">
-            <ul class="nav navbar-nav">
-                <li><a href="/">Home</a></li>
-            </ul>
-        </div>
+<nav class="navbar navbar-inverse" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#nav-collapse">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="#">Avaliação contínua: <strong>Aula 04</strong></a>
     </div>
-</div>
+    <div class="collapse navbar-collapse" id="nav-collapse">
+      <ul class="nav navbar-nav">
+        <li><a href="{{ url_for('main') }}">Home</a></li>
+        <li><a href="{{ url_for('user_page', name='Cauê Weber', prontuario='PT3032205', instituicao='IFSP - Pirituba') }}">Identificação</a></li>
+        <li><a href="{{ url_for('contexto', name='Cauê Weber') }}">Contexto da requisição</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
 {% endblock %}
 
 {% block content %}
 <div class="container">
-    {% block page_content %}{% endblock %}
+  {% block page_content %}{% endblock %}
 </div>
 {% endblock %}
 
