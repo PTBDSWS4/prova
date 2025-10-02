@@ -1,6 +1,6 @@
 Flask
 Flask-Moment
-flask_wtf
-flask-sqlalchemy
-flask-shell
-flask-migration
+Flask-WTF
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Bootstrap

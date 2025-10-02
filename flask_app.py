@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField
+from wtforms import StringField, SubmitField, SelectField
 from wtforms.validators import DataRequired
 from flask import Flask, render_template, session, redirect, url_for
 from flask_moment import Moment
@@ -42,6 +42,7 @@ class User(db.Model):
 
 class NameForm(FlaskForm):
     name = StringField('Qual o seu nome?', validators=[DataRequired()])
+    role = SelectField('Função?', coerce=int, validators=[DataRequired()])
 
     submit = SubmitField('Submit')
 
@@ -55,12 +56,13 @@ def make_shell_context():
 @app.route('/', methods=['GET', 'POST'])
 def main():
     form = NameForm()
+    form.role.choices = [(r.id, r.name) for r in Role.query.order_by(Role.name).all()]
 
     if form.validate_on_submit():
-        user = User.query.filter_by(username=form.name.data).first()
+        user = User.query.filter_by(username=form.name.data, role_id = form.role.data).first()
+        user_role = Role.query.get(form.role.data)
 
         if user is None:
-            user_role = Role.query.filter_by(name='User').first()
             if user_role is None:
                 user_role = Role(name='User')
                 db.session.add(user_role)
@@ -78,12 +80,15 @@ def main():
         return redirect(url_for('main'))
 
     users_list = User.query.join(Role).order_by(Role.name).all()
+    roles_list = Role.query.order_by(Role.name).all()
+
     return render_template(
         'index.html',
         form=form,
         name=session.get('name'),
         known=session.get('known', False),
-        users=users_list)
+        users=users_list,
+        roles = roles_list)
 
 if __name__ == "__main__":
     app.run(debug=True)
