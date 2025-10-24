@@ -81,7 +81,7 @@ def send_simple_message(to, subject, newUser):
                              auth=("api", app.config['API_KEY']), data={"from": app.config['API_FROM'],
                                                                         "to": to,
                                                                         "subject": app.config['FLASKY_MAIL_SUBJECT_PREFIX'] + ' ' + subject,
-                                                                        "text": "Novo usuário cadastrado no sistema do Gustavo de Oliveira Martins PT3031772: " + newUser})
+                                                                        "text": "Novo usuário cadastrado no sistema do Cauê Weber PT3032205: " + newUser})
 
     print('Enviando mensagem (Resposta)...' + str(resposta) + ' - ' + datetime.now().strftime("%m/%d/%Y, %H:%M:%S"), flush=True)
     return resposta
