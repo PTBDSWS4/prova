@@ -1,3 +1,0 @@
-rm data.sqlite
-flask db migrate -m "initial migration"
-flask db upgrade
